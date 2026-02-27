@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wind Energy Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .card {
+            width: 450px;
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            box-shadow: 0 0 8px #00c6ff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+            background: rgba(0, 198, 255, 0.15);
+            border: 1px solid rgba(0, 198, 255, 0.4);
+        }
+
+        @media(max-width: 500px) {
+            .card {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🌬 Wind Turbine Power Prediction</h2>
+
+    <form method="POST" action="/predict">
+
+        <div class="input-group">
+            <input name="temperature" placeholder="Temperature (°C)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="humidity" placeholder="Humidity (%)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="dewpoint" placeholder="Dew Point (°C)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="ws10" placeholder="Wind Speed 10m (m/s)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="ws100" placeholder="Wind Speed 100m (m/s)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="gust" placeholder="Wind Gust (m/s)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="wd10" placeholder="Wind Direction 10m (°)" required>
+        </div>
+
+        <div class="input-group">
+            <input name="wd100" placeholder="Wind Direction 100m (°)" required>
+        </div>
+
+        <button type="submit">⚡ Predict Power Output</button>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        ⚡ Predicted Power Output: {{ result }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
